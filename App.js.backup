@@ -1,0 +1,35 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+
+import MainStackNavigator from './screens/MainStackNavigator'; // <- New
+
+import AboutUsScreen from './screens/AboutUsScreen';
+import ContactScreen from './screens/ContactScreen';
+import HistoryScreen from './screens/HistoryScreen';
+
+const Drawer = createDrawerNavigator();
+
+export default function App() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <NavigationContainer>
+        <Drawer.Navigator
+          initialRouteName="Home"
+          screenOptions={{
+            headerStyle: { backgroundColor: '#fff' },
+            headerTintColor: '#000',
+            drawerActiveTintColor: 'tomato',
+            drawerLabelStyle: { fontSize: 16 },
+          }}
+        >
+          <Drawer.Screen name="Home" component={MainStackNavigator} />
+          <Drawer.Screen name="About Us" component={AboutUsScreen} />
+          <Drawer.Screen name="Contact" component={ContactScreen} />
+          <Drawer.Screen name="Note" component={HistoryScreen} />
+        </Drawer.Navigator>
+      </NavigationContainer>
+    </GestureHandlerRootView>
+  );
+}
